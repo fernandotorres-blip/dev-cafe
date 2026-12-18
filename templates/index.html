@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dev Café - cafeteria para quem vive de código e café. Veja nosso cardápio e entre em contato.">
+    <title>Dev Café</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+    <style>
+/* =========================================================
+   DEV CAFÉ - style.css
+   Menu lateral, fundo claro, títulos em serifa (Playfair),
+   cartões brancos e destaque em vinho + verde.
+   ========================================================= */
+
+:root {
+    --fundo: #f8f6f3;
+    --papel: #ffffff;
+    --tinta: #1d1815;
+    --suave: #6b655f;
+    --linha: #ebe7e1;
+    --verde: #2b7566;
+    --verde-claro: #e5efec;
+    --ambar: #9a6532;
+    --vinho: #4a0505;
+    --verde-escuro: #17463c;
+    --barra: #27393f;
+
+    --fonte-titulo: "Playfair Display", Georgia, "Times New Roman", serif;
+    --fonte-texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --menu-largura: 240px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--fundo);
+}
+
+/* faixa fina no topo da tela */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: var(--barra);
+    z-index: 30;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    /* se a imagem não carregar, aparece um bloco neutro em vez de ícone quebrado */
+    background: linear-gradient(135deg, #e6d9ca, #c9ab8c);
+    color: transparent;
+}
+
+a {
+    color: var(--verde);
+}
+
+:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+}
+
+p {
+    margin: 0 0 1rem;
+    max-width: 62ch;
+}
+
+/* seções escondidas pelo JavaScript realmente somem */
+.pagina[hidden] {
+    display: none;
+}
+
+/* ---------- Menu lateral ---------- */
+body > header {
+    position: fixed;
+    top: 8px;
+    bottom: 0;
+    left: 0;
+    width: var(--menu-largura);
+    padding: 1.5rem 1rem;
+    background: #fcfbfa;
+    border-right: 1px solid var(--linha);
+    overflow-y: auto;
+    z-index: 20;
+}
+
+#container-logo {
+    padding: 0 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+#container-logo img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.marca {
+    margin: 0 0.5rem 0.25rem;
+    font-family: var(--fonte-titulo);
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.status {
+    position: relative;
+    margin: 0 0 0.25rem;
+    padding-left: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--ambar);
+}
+
+body > header .status {
+    margin: 0 0.5rem 1.75rem;
+    padding-left: 1rem;
+}
+
+.status::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status[data-aberto="true"] {
+    color: var(--verde);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 12px;
+    color: #4a4540;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background 0.15s, color 0.15s;
+}
+
+nav a svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+nav a:hover {
+    background: #f0ede8;
+}
+
+nav a[aria-current="page"] {
+    background: var(--verde-claro);
+    color: var(--verde);
+    font-weight: 600;
+}
+
+/* tracinho verde na borda esquerda do menu */
+nav a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--verde);
+}
+
+/* ---------- Área principal ---------- */
+main {
+    margin-left: var(--menu-largura);
+    padding: calc(8px + 2.25rem) 2.5rem 1rem;
+    max-width: 1400px;
+}
+
+.pagina {
+    min-height: 70vh;
+    /* evita que o navegador "pule" a seção para o topo e corte o título */
+    scroll-margin-top: 6rem;
+}
+
+/* cabeçalho da página inicial */
+.topo-pagina {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.topo-pagina h1 {
+    margin: 0 0 0.3rem;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.data {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--suave);
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    font-size: 0.82rem;
+    color: var(--tinta);
+    text-decoration: none;
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.chip svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--verde);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.chip:hover {
+    border-color: var(--verde);
+}
+
+/* cabeçalho das outras páginas */
+.titulo-pagina {
+    margin-bottom: 2rem;
+}
+
+.titulo-pagina h2 {
+    margin: 0 0 0.3rem;
+    font-size: 2rem;
+}
+
+.titulo-pagina p {
+    margin: 0;
+    color: var(--suave);
+}
+
+/* ---------- Destaque (banner) ---------- */
+.destaque {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    min-height: 420px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: var(--vinho);
+    color: #fff;
+}
+
+.destaque > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.destaque-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 3rem;
+}
+
+.destaque-texto h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 700;
+}
+
+.destaque-texto p {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-bottom: 1.5rem;
+}
+
+.destaque-texto a {
+    align-self: flex-start;
+    color: #fff;
+    font-size: 0.9rem;
+    text-decoration: none;
+    border-bottom: 1px solid #fff;
+    padding-bottom: 2px;
+}
+
+.destaque-texto a:hover {
+    opacity: 0.8;
+}
+
+.destaque-texto a:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- Faixa "A manhã começa aqui" ---------- */
+.faixa {
+    margin-top: 2rem;
+}
+
+.rotulo {
+    margin: 0 0 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--suave);
+}
+
+.faixa h2 {
+    margin-bottom: 1rem;
+    font-size: 1.7rem;
+    font-weight: 500;
+}
+
+/* ---------- Cartões e listas de itens ---------- */
+.cartao {
+    overflow: hidden; /* esconde a última linha divisória */
+    padding: 0.25rem 1.25rem 0;
+    background: var(--papel);
+    border-radius: 20px;
+}
+
+.itens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    column-gap: 3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.itens > * {
+    margin-bottom: -1px;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--linha);
+}
+
+/* item simples da página inicial */
+.itens > li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.itens > li img {
+    flex: none;
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.nome {
+    flex: 1;
+    font-family: var(--fonte-titulo);
+    font-weight: 500;
+}
+
+.preco {
+    font-weight: 700;
+    color: var(--verde);
+}
+
+/* ---------- Cardápio ---------- */
+.categoria {
+    margin-bottom: 2.5rem;
+}
+
+.categoria > h3 {
+    margin-bottom: 0.9rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+.produto {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    grid-template-areas:
+        "foto nome preco"
+        "foto desc preco";
+    column-gap: 1rem;
+    align-items: center;
+}
+
+.produto > img {
+    grid-area: foto;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.produto > h4 {
+    grid-area: nome;
+    align-self: end;
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.produto > p {
+    margin: 0;
+}
+
+.produto > p:nth-of-type(1) {
+    grid-area: desc;
+    align-self: start;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--suave);
+}
+
+.produto > p:nth-of-type(2) {
+    grid-area: preco;
+    color: var(--verde);
+}
+
+.produto > p strong {
+    font-weight: 700;
+}
+
+/* ---------- Carrossel de banners ---------- */
+.carrossel {
+    position: relative;
+}
+
+.janela {
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    border-radius: 0;
+}
+
+.destaque.verde {
+    background: var(--verde-escuro);
+}
+
+.destaque.azul {
+    background: var(--barra);
+}
+
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1rem;
+}
+
+.carrossel .seta {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0 0 3px;
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.carrossel .seta:hover {
+    color: var(--verde);
+    border-color: var(--verde);
+}
+
+.carrossel .pontos {
+    display: flex;
+    align-items: center;
+}
+
+/* o botão tem 24px (fácil de tocar); o pontinho visível é menor */
+.carrossel .pontos button {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: width 0.25s;
+}
+
+.carrossel .pontos button::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #cfc8bf;
+    transition: width 0.25s, background 0.25s;
+}
+
+.carrossel .pontos button[aria-current="true"] {
+    width: 44px;
+}
+
+.carrossel .pontos button[aria-current="true"]::before {
+    width: 28px;
+    background: var(--verde);
+}
+
+.carrossel .pausa {
+    padding: 0.45rem 1rem;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--tinta);
+    background: var(--papel);
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.carrossel .pausa:hover {
+    border-color: var(--verde);
+}
+
+.ofertas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+
+/* ---------- Promoção ---------- */
+.oferta {
+    padding: 2rem;
+    border-radius: 24px;
+    background: var(--vinho);
+    color: #fff;
+}
+
+.oferta:nth-child(3n + 2) {
+    background: var(--verde-escuro);
+}
+
+.oferta:nth-child(3n) {
+    background: var(--barra);
+}
+
+.oferta h3 {
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.oferta p:first-of-type {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.oferta p:last-of-type {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.oferta strong {
+    color: #f3d07a;
+}
+
+.oferta a {
+    color: #fff;
+}
+
+.oferta a:hover {
+    opacity: 0.8;
+}
+
+.oferta a:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- Sobre nós ---------- */
+#sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: center;
+    padding: 2.5rem;
+    background: var(--papel);
+    border-radius: 24px;
+}
+
+#container-institucional h3 {
+    font-size: 1.8rem;
+}
+
+#img-institucional img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+/* ---------- Contato ---------- */
+.contato-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2rem 3rem;
+    align-items: start;
+}
+
+form fieldset {
+    margin: 0;
+    padding: 1.5rem 2rem 2rem;
+    background: var(--papel);
+    border: 0;
+    border-radius: 20px;
+}
+
+form legend {
+    float: left; /* faz o título ficar dentro do cartão, sem cortar a borda */
+    width: 100%;
+    margin-bottom: 1rem;
+    padding: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+form legend + * {
+    clear: both;
+}
+
+form p {
+    max-width: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    font: inherit;
+    color: var(--tinta);
+    background: #fbfaf8;
+    border: 1px solid #ddd8d0;
+    border-radius: 10px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 3px solid var(--verde-claro);
+    border-color: var(--verde);
+    background: #fff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+form button {
+    padding: 0.8rem 1.8rem;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--verde);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+form button:hover {
+    background: #1f5a4e;
+}
+
+.contato-grade aside {
+    padding: 0.5rem 0;
+}
+
+.contato-grade aside h3 {
+    font-size: 1.5rem;
+}
+
+address {
+    margin-bottom: 1.5rem;
+    font-style: normal;
+    line-height: 1.7;
+}
+
+.contato-grade aside h3:not(:first-child) {
+    margin-top: 2rem;
+}
+
+/* ---------- Rodapé ---------- */
+body > footer {
+    margin-left: var(--menu-largura);
+    padding: 2rem 2.5rem 2.5rem;
+    font-size: 0.85rem;
+    color: var(--suave);
+}
+
+body > footer p {
+    margin: 0;
+}
+
+/* ---------- Telas médias ---------- */
+@media (max-width: 1100px) {
+    .destaque {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .destaque > img {
+        height: 280px;
+    }
+
+    .destaque-texto {
+        padding: 2rem;
+    }
+
+    #sobre,
+    .contato-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ---------- Celular: o menu vai para a parte de baixo ---------- */
+@media (max-width: 760px) {
+    body > header {
+        top: auto;
+        right: 0;
+        bottom: 0;
+        width: auto;
+        padding: 0;
+        border-right: 0;
+        border-top: 1px solid var(--linha);
+        overflow: visible;
+    }
+
+    #container-logo,
+    .marca,
+    body > header .status {
+        display: none;
+    }
+
+    nav {
+        flex-direction: row;
+        gap: 0;
+    }
+
+    nav a {
+        flex: 1;
+        flex-direction: column;
+        gap: 0.2rem;
+        padding: 0.6rem 0.25rem 0.7rem;
+        border-radius: 0;
+        font-size: 0.7rem;
+    }
+
+    nav a[aria-current="page"] {
+        background: transparent;
+    }
+
+    nav a[aria-current="page"]::before {
+        left: 20%;
+        right: 20%;
+        top: 0;
+        bottom: auto;
+        width: auto;
+        height: 3px;
+        border-radius: 0 0 3px 3px;
+    }
+
+    main {
+        margin-left: 0;
+        padding: calc(8px + 1.5rem) 1.1rem 1rem;
+    }
+
+    body > footer {
+        margin-left: 0;
+        padding: 1rem 1.1rem 5.5rem;
+    }
+
+    .topo-pagina h1,
+    .titulo-pagina h2 {
+        font-size: 1.7rem;
+    }
+
+    .itens {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .oferta,
+    #sobre {
+        padding: 1.5rem;
+    }
+
+    form fieldset {
+        padding: 1.25rem 1.1rem 1.5rem;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .slides {
+        transition: none;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- MENU LATERAL (cabeçalho + navegação) -->
+    <header id="topo">
+        <div id="container-logo">
+            <a href="#inicio">
+                <img src="assets/cafe-logo.jpg" alt="Logo do Dev Café" width="100" height="100">
+            </a>
+        </div>
+        <p class="marca">Dev Café</p>
+        <p class="status" data-status></p>
+
+        <nav aria-label="Menu principal">
+            <a href="#inicio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9h8M8 13h5"/></svg>
+                <span>Início</span>
+            </a>
+            <a href="#cardapio">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/></svg>
+                <span>Cardápio</span>
+            </a>
+            <a href="#promocao">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8L3 12z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg>
+                <span>Promoção</span>
+            </a>
+            <a href="#sobre-nos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>Sobre Nós</span>
+            </a>
+            <a href="#contato">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+                <span>Contato</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+        <section id="inicio" class="pagina">
+            <header class="topo-pagina">
+                <div>
+                    <h1>Dev Café</h1>
+                    <p class="status" data-status></p>
+                    <p class="data" id="data"></p>
+                </div>
+                <a class="chip" href="#cardapio">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/></svg>
+                    Hora do café?
+                </a>
+            </header>
+
+            <section class="carrossel" aria-roledescription="carousel" aria-label="Destaques do Dev Café">
+                <div class="janela">
+                    <div class="slides">
+
+                        <!-- Banner 1: o conceito da cafeteria -->
+                        <article class="destaque slide verde" role="group" aria-roledescription="slide" aria-label="1 de 3">
+                            <img src="assets/banner-cafeteria.jpg" alt="Interior da cafeteria com plantas, mesas de madeira e pessoas trabalhando em notebooks" width="800" height="450">
+                            <div class="destaque-texto">
+                                <h2>Seu código merece um bom café</h2>
+                                <p>Wi-Fi rápido, tomada em todas as mesas e um ambiente tranquilo. Pegue um café, abra o notebook e fique o tempo que precisar.</p>
+                                <a href="#sobre-nos">Conheça o Dev Café <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+
+                        <!-- Banner 2: Combo Dev -->
+                        <article class="destaque slide" role="group" aria-roledescription="slide" aria-label="2 de 3">
+                            <img src="assets/combo_1_banner.jpg" alt="Combo Dev: cappuccino e pão de queijo" width="800" height="450">
+                            <div class="destaque-texto">
+                                <h2>Combo Dev: o par perfeito para codar</h2>
+                                <p>Cappuccino e pão de queijo por apenas R$ 18,00, só hoje.</p>
+                                <a href="#promocao">Ver promoção <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+
+                        <!-- Banner 3: Combo Doce -->
+                        <article class="destaque slide azul" role="group" aria-roledescription="slide" aria-label="3 de 3">
+                            <img src="assets/como_2_banner.jpg" alt="Combo Doce: café gelado e brownie" width="800" height="450">
+                            <div class="destaque-texto">
+                                <h2>Combo Doce: para a pausa perfeita</h2>
+                                <p>Café Gelado e Brownie por R$ 24,00, em vez de R$ 27,00.</p>
+                                <a href="#promocao">Ver promoção <span aria-hidden="true">&rarr;</span></a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div class="carrossel-controles">
+                    <button type="button" class="seta" data-direcao="-1" aria-label="Banner anterior">&lsaquo;</button>
+                    <div class="pontos">
+                        <button type="button" aria-label="Ir para o banner 1"></button>
+                        <button type="button" aria-label="Ir para o banner 2"></button>
+                        <button type="button" aria-label="Ir para o banner 3"></button>
+                    </div>
+                    <button type="button" class="seta" data-direcao="1" aria-label="Próximo banner">&rsaquo;</button>
+                    <button type="button" class="pausa">Pausar</button>
+                </div>
+            </section>
+
+            <section class="faixa">
+                <p class="rotulo">Quando abrir</p>
+                <h2>A manhã começa aqui</h2>
+                <div class="cartao">
+                    <ul class="itens">
+                        <li>
+                            <img src="assets/cappuccino.jpg" alt="" width="52" height="52">
+                            <span class="nome">Cappuccino</span>
+                            <span class="preco">R$ 12</span>
+                        </li>
+                        <li>
+                            <img src="assets/pao-de-queijo.jpg" alt="" width="52" height="52">
+                            <span class="nome">Pão de Queijo</span>
+                            <span class="preco">R$ 10</span>
+                        </li>
+                        <li>
+                            <img src="assets/tapioca.jpg" alt="" width="52" height="52">
+                            <span class="nome">Tapioca de Queijo</span>
+                            <span class="preco">R$ 11</span>
+                        </li>
+                        <li>
+                            <img src="assets/espresso.jpg" alt="" width="52" height="52">
+                            <span class="nome">Espresso</span>
+                            <span class="preco">R$ 7</span>
+                        </li>
+                        <li>
+                            <img src="assets/sanduiche.jpg" alt="" width="52" height="52">
+                            <span class="nome">Sanduíche Natural</span>
+                            <span class="preco">R$ 16</span>
+                        </li>
+                        <li>
+                            <img src="assets/bolo-de-rolo.jpg" alt="" width="52" height="52">
+                            <span class="nome">Bolo de Rolo</span>
+                            <span class="preco">R$ 9</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </section>
+
+        <!-- CARDÁPIO -->
+        <section id="cardapio" class="pagina">
+            <header class="titulo-pagina">
+                <h2>Cardápio</h2>
+                <p>Café, chás, comidas e sobremesas preparados na hora.</p>
+            </header>
+
+            <section class="categoria cafes">
+                <h3>Cafés</h3>
+                <div class="cartao">
+                    <div class="itens">
+                        <article class="produto">
+                            <img src="assets/cappuccino.jpg" alt="Xícara de cappuccino com espuma de leite" width="64" height="64">
+                            <h4>Cappuccino</h4>
+                            <p>Espresso, leite vaporizado e uma camada cremosa de espuma.</p>
+                            <p><strong>R$ 12,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/espresso.jpg" alt="Xícara pequena de café espresso" width="64" height="64">
+                            <h4>Espresso</h4>
+                            <p>Café intenso, encorpado e preparado na hora.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cafe-gelado.jpg" alt="Copo de café gelado com gelo" width="64" height="64">
+                            <h4>Café Gelado</h4>
+                            <p>Café coado, gelo e um toque de caramelo.</p>
+                            <p><strong>R$ 14,00</strong></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categoria chas">
+                <h3>Chás gelados</h3>
+                <div class="cartao">
+                    <div class="itens">
+                        <article class="produto">
+                            <img src="assets/cha_gelado_tradicional.jpg" alt="Copo de chá gelado tradicional com folha de hortelã" width="64" height="64">
+                            <h4>Chá Gelado Tradicional</h4>
+                            <p>Chá preto gelado com limão e hortelã. Copo de 500 ml.</p>
+                            <p><strong>R$ 11,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cha_gelado_pessego.jpg" alt="Copo de chá gelado de pêssego com fatia de fruta" width="64" height="64">
+                            <h4>Chá Gelado de Pêssego</h4>
+                            <p>Chá preto com sabor de pêssego, bem gelado. Copo de 500 ml.</p>
+                            <p><strong>R$ 11,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cha_gelado_cranberry.jpg" alt="Copo de chá gelado de limão e cranberry com cranberries" width="64" height="64">
+                            <h4>Chá Gelado de Limão e Cranberry</h4>
+                            <p>Limão e cranberry, refrescante e levemente azedinho. Copo de 500 ml.</p>
+                            <p><strong>R$ 12,00</strong></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categoria refrigerantes">
+                <h3>Águas e refrigerantes</h3>
+                <div class="cartao">
+                    <div class="itens">
+                        <article class="produto">
+                            <img src="assets/agua_mineral.jpg" alt="Garrafa de água mineral sem gás" width="64" height="64">
+                            <h4>Água Mineral VOSS</h4>
+                            <p>Sem gás. Garrafa de 500 ml.</p>
+                            <p><strong>R$ 24,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/agua_com_gas.jpg" alt="Garrafa de água mineral com gás" width="64" height="64">
+                            <h4>Água com Gás VOSS</h4>
+                            <p>Garrafa de 500 ml.</p>
+                            <p><strong>R$ 22,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/coca_cola.jpg" alt="Lata de refrigerante de cola ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Coca-Cola</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/coca_cola_zero.png" alt="Lata de refrigerante de cola zero ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Coca-Cola Zero</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/sprite.jpg" alt="Lata de refrigerante de limão ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Sprite</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/fanta_laranja.png" alt="Lata de refrigerante de laranja ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Fanta Laranja</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/fanta_uva.webp" alt="Lata de refrigerante de uva ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Fanta Uva</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/guarana_antartica.webp" alt="Lata de guaraná ao lado de um copo com gelo" width="64" height="64">
+                            <h4>Guaraná Antarctica</h4>
+                            <p>Lata de 350 ml.</p>
+                            <p><strong>R$ 7,00</strong></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categoria comidas">
+                <h3>Comidas</h3>
+                <div class="cartao">
+                    <div class="itens">
+                        <article class="produto">
+                            <img src="assets/pao-de-queijo.jpg" alt="Cesta com pães de queijo quentinhos" width="64" height="64">
+                            <h4>Pão de Queijo</h4>
+                            <p>Porção com 5 unidades, crocantes por fora e macias por dentro.</p>
+                            <p><strong>R$ 10,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/sanduiche.jpg" alt="Sanduíche natural de peito de peru e queijo" width="64" height="64">
+                            <h4>Sanduíche Natural</h4>
+                            <p>Pão integral, peito de peru, queijo branco e salada.</p>
+                            <p><strong>R$ 16,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/tapioca.jpg" alt="Tapioca recheada com queijo coalho" width="64" height="64">
+                            <h4>Tapioca de Queijo</h4>
+                            <p>Goma de tapioca com queijo coalho derretido.</p>
+                            <p><strong>R$ 11,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/misto_quente.jpg" alt="Misto quente com queijo e presunto" width="64" height="64">
+                            <h4>Misto Quente</h4>
+                            <p>Pão de forma, queijo e presunto, dourado na chapa.</p>
+                            <p><strong>R$ 12,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/croassaint.jpg" alt="Croissant dourado em um prato" width="64" height="64">
+                            <h4>Croissant de Queijo e Presunto</h4>
+                            <p>Massa folhada amanteigada, assada na hora.</p>
+                            <p><strong>R$ 14,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cuscuz_ovo.jpg" alt="Prato de cuscuz com ovo frito por cima" width="64" height="64">
+                            <h4>Cuscuz com Ovo</h4>
+                            <p>Cuscuz nordestino bem quentinho com ovo frito.</p>
+                            <p><strong>R$ 15,00</strong></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="categoria sobremesas">
+                <h3>Sobremesas</h3>
+                <div class="cartao">
+                    <div class="itens">
+                        <article class="produto">
+                            <img src="assets/brownie.jpg" alt="Brownie de chocolate com calda" width="64" height="64">
+                            <h4>Brownie</h4>
+                            <p>Chocolate meio amargo com nozes, servido quentinho.</p>
+                            <p><strong>R$ 13,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/bolo-de-rolo.jpg" alt="Fatias de bolo de rolo pernambucano" width="64" height="64">
+                            <h4>Bolo de Rolo</h4>
+                            <p>Massa fina enrolada com recheio de goiabada.</p>
+                            <p><strong>R$ 9,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cheesecake.jpg" alt="Fatia de cheesecake com calda de frutas vermelhas" width="64" height="64">
+                            <h4>Cheesecake</h4>
+                            <p>Base crocante e cobertura de frutas vermelhas.</p>
+                            <p><strong>R$ 15,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/pudim_leite.png" alt="Fatia de pudim de leite com calda de caramelo" width="64" height="64">
+                            <h4>Pudim de Leite</h4>
+                            <p>Cremoso, com calda de caramelo.</p>
+                            <p><strong>R$ 10,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/torta_limao.jpg" alt="Fatia de torta de limão com merengue" width="64" height="64">
+                            <h4>Torta de Limão</h4>
+                            <p>Base crocante, creme de limão e merengue maçaricado.</p>
+                            <p><strong>R$ 14,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/petit_gateau.jpg" alt="Petit gâteau com sorvete de creme e cereja" width="64" height="64">
+                            <h4>Petit Gâteau com Sorvete</h4>
+                            <p>Bolinho de chocolate com recheio cremoso e bola de sorvete de creme.</p>
+                            <p><strong>R$ 22,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/cartola.jpg" alt="Rolinhos fritos de banana com queijo, açúcar e canela" width="64" height="64">
+                            <h4>Cartola</h4>
+                            <p>Banana frita com queijo coalho, açúcar e canela, clássico pernambucano.</p>
+                            <p><strong>R$ 15,00</strong></p>
+                        </article>
+                        <article class="produto">
+                            <img src="assets/bolo_cenoura.jpg" alt="Fatia de bolo de cenoura com cobertura de chocolate" width="64" height="64">
+                            <h4>Bolo de Cenoura com Chocolate</h4>
+                            <p>Massa fofinha de cenoura com cobertura de chocolate.</p>
+                            <p><strong>R$ 11,00</strong></p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- PROMOÇÕES DO DIA -->
+        <section id="promocao" class="pagina">
+            <header class="titulo-pagina">
+                <h2>Promoções do Dia</h2>
+                <p>Ofertas válidas somente hoje, enquanto durarem os estoques.</p>
+            </header>
+            <div class="ofertas">
+                <article class="oferta">
+                    <h3>Combo Dev</h3>
+                    <p>Cappuccino + Pão de Queijo por apenas <strong>R$ 18,00</strong>.</p>
+                    <p>Em vez de R$ 22,00 separados.</p>
+                </article>
+                <article class="oferta">
+                    <h3>Combo Doce</h3>
+                    <p>Café Gelado + Brownie por apenas <strong>R$ 24,00</strong>.</p>
+                    <p>Em vez de R$ 27,00 separados.</p>
+                </article>
+                <article class="oferta">
+                    <h3>Combo Lanche</h3>
+                    <p>Sanduíche Natural + Refrigerante lata por apenas <strong>R$ 21,00</strong>.</p>
+                    <p>Em vez de R$ 23,00 separados.</p>
+                </article>
+                <article class="oferta">
+                    <h3>Combo Manhã</h3>
+                    <p>Tapioca de Queijo + Cappuccino por apenas <strong>R$ 20,00</strong>.</p>
+                    <p>Em vez de R$ 23,00 separados.</p>
+                </article>
+                <article class="oferta">
+                    <h3>Combo Chá da Tarde</h3>
+                    <p>Chá Gelado + Bolo de Rolo por apenas <strong>R$ 16,00</strong>.</p>
+                    <p>Em vez de R$ 20,00 separados.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SOBRE NÓS -->
+        <section id="sobre-nos" class="pagina">
+            <header class="titulo-pagina">
+                <h2>Sobre Nós</h2>
+                <p>Conheça o espaço e quem faz o café.</p>
+            </header>
+
+            <div id="sobre">
+                <div id="container-institucional">
+                    <h3>Nossa história</h3>
+                    <p>
+                        O Dev Café nasceu da vontade de criar um espaço acolhedor
+                        para quem estuda, trabalha e programa. Aqui você encontra
+                        café de qualidade, Wi-Fi rápido, tomadas em todas as mesas
+                        e um ambiente tranquilo para colocar suas ideias em prática.
+                    </p>
+                    <p>
+                        Estamos no <strong>Espinheiro</strong> (Zona Norte do Recife), em <strong>Boa Viagem</strong> e no <strong>Aeroporto do Recife</strong>.
+                    </p>
+                    <p>
+                        <strong>Espinheiro e Boa Viagem: segunda a sábado, das 8h às 20h.<br>
+                        Aeroporto: todos os dias, das 5h às 23h.</strong>
+                    </p>
+                </div>
+                <div id="img-institucional">
+                    <img src="assets/equipe.jpg" alt="Dois baristas sorrindo atrás do balcão de madeira da cafeteria" width="400" height="300">
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="pagina">
+            <header class="titulo-pagina">
+                <h2>Contato</h2>
+                <p>Dúvidas, sugestões ou reservas para eventos.</p>
+            </header>
+
+            <div class="contato-grade">
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Fale com a gente</legend>
+
+                        <p>
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                        </p>
+
+                        <p>
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>
+                        </p>
+
+                        <p>
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" placeholder="(81) 90000-0000">
+                        </p>
+
+                        <p>
+                            <label for="assunto">Assunto</label>
+                            <select id="assunto" name="assunto" required>
+                                <option value="">Selecione um assunto</option>
+                                <option value="duvida">Dúvida</option>
+                                <option value="sugestao">Sugestão</option>
+                                <option value="reclamacao">Reclamação</option>
+                                <option value="eventos">Eventos e reservas</option>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" maxlength="500" placeholder="Escreva sua mensagem" required></textarea>
+                        </p>
+
+                        <button type="submit">Enviar mensagem</button>
+                    </fieldset>
+                </form>
+
+                <aside>
+                    <h3>Nossas unidades</h3>
+
+                    <address>
+                        <strong>Dev Café Espinheiro</strong> (Zona Norte)<br>
+                        Rua do Espinheiro, 700 - Espinheiro<br>
+                        Recife - PE<br>
+                        Segunda a sábado, das 8h às 20h<br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+do+Espinheiro+Espinheiro+Recife+PE" target="_blank" rel="noopener noreferrer">Ver no mapa (abre em nova aba)</a>
+                    </address>
+
+                    <address>
+                        <strong>Dev Café Boa Viagem</strong><br>
+                        Av. Conselheiro Aguiar, 2500 - Boa Viagem<br>
+                        Recife - PE<br>
+                        Segunda a sábado, das 8h às 20h<br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Av+Conselheiro+Aguiar+Boa+Viagem+Recife+PE" target="_blank" rel="noopener noreferrer">Ver no mapa (abre em nova aba)</a>
+                    </address>
+
+                    <address>
+                        <strong>Dev Café Aeroporto</strong><br>
+                        Aeroporto Internacional do Recife/Guararapes, saguão de embarque<br>
+                        Praça Ministro Salgado Filho, s/n - Imbiribeira, Recife - PE<br>
+                        Todos os dias, das 5h às 23h<br>
+                        <a href="https://www.google.com/maps/search/?api=1&amp;query=Aeroporto+Internacional+do+Recife+Guararapes" target="_blank" rel="noopener noreferrer">Ver no mapa (abre em nova aba)</a>
+                    </address>
+
+                    <h3>Fale com a central</h3>
+                    <address>
+                        Telefone: <a href="tel:+558100000000">(81) 99249-6032</a><br>
+                        E-mail: <a href="mailto:contato@devcafe.com.br">contato@devcafe.com.br</a>
+                    </address>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Dev Café. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- MENU COM "PÁGINAS": mostra só a seção clicada -->
+    <script>
+        const paginas = document.querySelectorAll(".pagina");
+        const links = document.querySelectorAll("nav a");
+
+        function mostrarPagina() {
+            // pega o id da URL (ex.: #cardapio). Se não houver, abre o início
+            let id = window.location.hash.replace("#", "");
+            const existe = Array.from(paginas).some(function (p) { return p.id === id; });
+            if (!existe) {
+                id = "inicio";
+            }
+
+            paginas.forEach(function (pagina) {
+                pagina.hidden = pagina.id !== id;
+            });
+
+            links.forEach(function (link) {
+                if (link.getAttribute("href") === "#" + id) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+            });
+
+            window.scrollTo(0, 0);
+        }
+
+        window.addEventListener("hashchange", mostrarPagina);
+        mostrarPagina();
+
+        // DATA E HORÁRIO: funcionamos de segunda a sábado, das 8h às 20h
+        function atualizarStatus() {
+            const agora = new Date();
+            const dia = agora.getDay(); // 0 = domingo ... 6 = sábado
+            const hora = agora.getHours() + agora.getMinutes() / 60;
+            const abreHoje = dia !== 0;
+            let texto;
+            let aberto = false;
+
+            if (abreHoje && hora >= 8 && hora < 20) {
+                texto = "Aberta · fecha às 20h";
+                aberto = true;
+            } else if (abreHoje && hora < 8) {
+                texto = "Fechada · abre hoje às 8h";
+            } else if (dia === 6) {
+                texto = "Fechada · abre segunda às 8h";
+            } else {
+                texto = "Fechada · abre amanhã às 8h";
+            }
+
+            document.querySelectorAll("[data-status]").forEach(function (el) {
+                el.textContent = texto;
+                el.dataset.aberto = aberto;
+            });
+
+            document.getElementById("data").textContent =
+                agora.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+        }
+
+        atualizarStatus();
+        // CARROSSEL: troca de banner sozinha a cada 6 segundos
+        const carrossel = document.querySelector(".carrossel");
+        const faixa = carrossel.querySelector(".slides");
+        const slides = carrossel.querySelectorAll(".slide");
+        const pontos = carrossel.querySelectorAll(".pontos button");
+        const botaoPausa = carrossel.querySelector(".pausa");
+        const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let atual = 0;
+        let timer = null;
+        let pausadoPeloUsuario = reduzMovimento; // quem prefere menos movimento começa pausado
+
+        function irPara(numero) {
+            atual = (numero + slides.length) % slides.length;
+            faixa.style.transform = "translateX(-" + (atual * 100) + "%)";
+
+            slides.forEach(function (slide, i) {
+                slide.inert = i !== atual; // links de banners escondidos não recebem foco
+                slide.setAttribute("aria-hidden", i !== atual);
+            });
+
+            pontos.forEach(function (ponto, i) {
+                ponto.setAttribute("aria-current", i === atual ? "true" : "false");
+            });
+        }
+
+        function parar() {
+            clearInterval(timer);
+            timer = null;
+        }
+
+        function iniciar() {
+            parar();
+            if (!pausadoPeloUsuario) {
+                timer = setInterval(function () { irPara(atual + 1); }, 6000);
+            }
+        }
+
+        function atualizarBotaoPausa() {
+            botaoPausa.textContent = pausadoPeloUsuario ? "Reproduzir" : "Pausar";
+        }
+
+        carrossel.querySelectorAll(".seta").forEach(function (seta) {
+            seta.addEventListener("click", function () {
+                irPara(atual + Number(seta.dataset.direcao));
+                iniciar();
+            });
+        });
+
+        pontos.forEach(function (ponto, i) {
+            ponto.addEventListener("click", function () {
+                irPara(i);
+                iniciar();
+            });
+        });
+
+        botaoPausa.addEventListener("click", function () {
+            pausadoPeloUsuario = !pausadoPeloUsuario;
+            atualizarBotaoPausa();
+            iniciar();
+        });
+
+        // pausa quando o mouse está em cima ou quando algum botão recebe foco
+        carrossel.addEventListener("mouseenter", parar);
+        carrossel.addEventListener("mouseleave", iniciar);
+        carrossel.addEventListener("focusin", parar);
+        carrossel.addEventListener("focusout", iniciar);
+
+        // arrastar com o dedo no celular
+        let inicioToque = 0;
+        carrossel.addEventListener("touchstart", function (evento) {
+            inicioToque = evento.touches[0].clientX;
+        }, { passive: true });
+        carrossel.addEventListener("touchend", function (evento) {
+            const diferenca = evento.changedTouches[0].clientX - inicioToque;
+            if (Math.abs(diferenca) > 50) {
+                irPara(atual + (diferenca < 0 ? 1 : -1));
+                iniciar();
+            }
+        }, { passive: true });
+
+        irPara(0);
+        atualizarBotaoPausa();
+        iniciar();
+
+    </script>
+
+</body>
+</html>
